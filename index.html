@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="日本大学大学院 理工学研究科に所属する修士課程1年生の研究ポートフォリオサイトです。">
+  <title>Research Portfolio | 修士課程1年</title>
+  <style>
+    :root {
+      --bg: #f7f8f5;
+      --surface: #ffffff;
+      --surface-muted: #eef1ec;
+      --text: #202522;
+      --text-muted: #5f6962;
+      --line: #d7ddd6;
+      --accent: #2f6b5f;
+      --accent-dark: #214d45;
+      --focus: #bd7a2c;
+      --shadow: 0 18px 45px rgba(33, 44, 39, 0.1);
+      --radius: 8px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: 16px;
+      z-index: 10;
+      padding: 10px 14px;
+      color: #ffffff;
+      background: var(--accent-dark);
+      border-radius: var(--radius);
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(247, 248, 245, 0.95);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(100% - 32px, var(--max-width));
+      min-height: 68px;
+      margin: 0 auto;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      color: var(--text);
+      text-decoration: none;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .brand strong {
+      font-size: 0.98rem;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: 4px auto;
+      background: currentColor;
+      border-radius: 999px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--surface-muted);
+    }
+
+    main {
+      width: 100%;
+    }
+
+    .hero {
+      width: min(100% - 32px, var(--max-width));
+      margin: 0 auto;
+      padding: 74px 0 58px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(2rem, 7vw, 3.8rem);
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+    }
+
+    h3 {
+      font-size: 1.12rem;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 22px 0 0;
+      color: var(--text-muted);
+      font-size: 1.04rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid var(--accent-dark);
+      border-radius: var(--radius);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      color: #ffffff;
+      background: var(--accent-dark);
+    }
+
+    .button.secondary {
+      color: var(--accent-dark);
+      background: transparent;
+    }
+
+    .hero-panel {
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel dl {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+    }
+
+    .hero-panel dt {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .hero-panel dd {
+      margin: 3px 0 0;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .section {
+      border-top: 1px solid var(--line);
+    }
+
+    .section-inner {
+      width: min(100% - 32px, var(--max-width));
+      margin: 0 auto;
+      padding: 68px 0;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(190px, 0.35fr) minmax(0, 0.65fr);
+      gap: 36px;
+      margin-bottom: 32px;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 100%;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .card p {
+      margin: 12px 0 0;
+      color: var(--text-muted);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .meta li {
+      padding: 3px 9px;
+      color: var(--accent-dark);
+      background: var(--surface-muted);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .profile-list,
+    .publication-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .profile-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .profile-list li,
+    .publication-list li {
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .profile-list span,
+    .publication-list span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .profile-list strong,
+    .publication-list strong {
+      display: block;
+      margin-top: 3px;
+    }
+
+    .skill-groups {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skill-group {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .skill-group ul {
+      margin: 12px 0 0;
+      padding-left: 1.15rem;
+      color: var(--text-muted);
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 0.7fr) minmax(260px, 0.3fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-box {
+      padding: 24px;
+      background: var(--accent-dark);
+      border-radius: var(--radius);
+      color: #ffffff;
+    }
+
+    .contact-box a {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 28px 16px;
+      color: var(--text-muted);
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 860px) {
+      .nav {
+        flex-wrap: wrap;
+      }
+
+      .nav-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        padding: 0 0 14px;
+      }
+
+      .nav-links.is-open {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .nav-links a {
+        width: 100%;
+        background: var(--surface);
+      }
+
+      .hero,
+      .section-header,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+
+      .grid,
+      .skill-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 15px;
+      }
+
+      .nav,
+      .hero,
+      .section-inner {
+        width: min(100% - 24px, var(--max-width));
+      }
+
+      .brand {
+        white-space: normal;
+      }
+
+      .nav-links.is-open,
+      .grid,
+      .profile-list,
+      .skill-groups {
+        grid-template-columns: 1fr;
+      }
+
+      .section-inner {
+        padding: 52px 0;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header>
+    <nav class="nav" aria-label="主要ナビゲーション">
+      <a class="brand" href="#main" aria-label="Research Portfolio トップへ">
+        <strong>Research Portfolio</strong>
+        <span>Master's Student / M1</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="メニューを開閉">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">日本大学大学院理工学研究科情報科学専攻</p>
+        <h1 id="hero-title">研究ポートフォリオ</h1>
+        <p class="lead">
+          西脇研究室に所属し、Vision Transformerを用いた電光掲示板文字認識に関する文献調査、実験設計、プロトタイプ開発、評価を進めています。
+          研究活動と関連プロジェクトを整理し、共同研究や発表に向けた情報を公開しています。
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#research">研究内容を見る</a>
+          <a class="button secondary" href="#contact">連絡する</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="所属情報">
+        <dl>
+          <div>
+            <dt>所属</dt>
+            <dd>日本大学大学院理工学研究科情報科学専攻</dd>
+          </div>
+          <div>
+            <dt>研究室</dt>
+            <dd>西脇研究室</dd>
+          </div>
+          <div>
+            <dt>課程</dt>
+            <dd>博士前期課程 1年</dd>
+          </div>
+          <div>
+            <dt>研究テーマ</dt>
+            <dd>Vision Transformerを用いた電光掲示板文字認識の研究</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="section" id="profile" aria-labelledby="profile-title">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 id="profile-title">Profile</h2>
+        </div>
+        <ul class="profile-list">
+          <li>
+            <span>Name</span>
+            <strong>堀越健吾</strong>
+          </li>
+          <li>
+            <span>Affiliation</span>
+            <strong>日本大学大学院理工学研究科情報科学専攻</strong>
+          </li>
+          <li>
+            <span>Laboratory</span>
+            <strong>西脇研究室</strong>
+          </li>
+          <li>
+            <span>Interests</span>
+            <strong>コンピュータビジョン, ディープラーニング, 文字認識</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 id="research-title">Research</h2>
+          <p>
+            現在の研究テーマ「Vision Transformerを用いた電光掲示板文字認識の研究」について、目的、方法、今後の検討事項を整理しています。
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>研究目的</h3>
+            <p>
+              電光掲示板に表示される文字の視認条件や撮影環境の違いを考慮し、高精度な文字認識手法の構築を目指しています。
+            </p>
+            <ul class="meta">
+              <li>Problem Setting</li>
+              <li>Survey</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>研究方法</h3>
+            <p>
+              先行研究の調査、データ収集、モデル化、プロトタイプ実装、評価実験を段階的に進めています。
+            </p>
+            <ul class="meta">
+              <li>Experiment</li>
+              <li>Evaluation</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>今後の計画</h3>
+            <p>
+              研究計画を精緻化し、学会発表や論文投稿に向けて再現性のある成果物としてまとめていきます。
+            </p>
+            <ul class="meta">
+              <li>Conference</li>
+              <li>Writing</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 id="skills-title">Skills</h2>
+          <p>
+            研究活動で使用している技術や、現在学習中の領域を分類して掲載しています。
+          </p>
+        </div>
+        <div class="skill-groups">
+          <section class="skill-group" aria-labelledby="skill-technology">
+            <h3 id="skill-technology">技術</h3>
+            <ul>
+              <li>python</li>
+              <li>C</li>
+              <li>C++</li>
+            </ul>
+          </section>
+          <section class="skill-group" aria-labelledby="skill-tools">
+            <h3 id="skill-tools">ツール</h3>
+            <ul>
+              <li>pytorch</li>
+              <li>opencv</li>
+            </ul>
+          </section>
+          <section class="skill-group" aria-labelledby="skill-research-area">
+            <h3 id="skill-research-area">研究領域</h3>
+            <ul>
+              <li>コンピュータビジョン</li>
+              <li>ディープラーニング</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="publications" aria-labelledby="publications-title">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 id="publications-title">Publications</h2>
+          <p>
+            予定が決まり次第追加する予定です。
+          </p>
+        </div>
+        <ul class="publication-list">
+          <li>
+            <span>In Preparation</span>
+            <strong>Vision Transformerを用いた電光掲示板文字認識の研究に関する研究発表を準備中</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="section-inner contact">
+        <div>
+          <h2 id="contact-title">Contact</h2>
+          <p class="lead">
+            研究内容、共同研究、発表資料に関するお問い合わせは、以下の連絡先からお願いします。
+          </p>
+        </div>
+        <address class="contact-box">
+          <strong>堀越健吾</strong><br>
+          日本大学大学院理工学研究科情報科学専攻<br>
+          西脇研究室<br>
+          <a href="mailto:cskn26018@g.nihon-u.ac.jp">cskn26018@g.nihon-u.ac.jp</a>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>&copy; <span id="year"></span> 堀越健吾. Research Portfolio.</small>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector("#nav-links");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target instanceof HTMLAnchorElement) {
+        navLinks.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
